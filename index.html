@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
@@ -11,38 +11,35 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/extra.css">
 </head>
 <body>
+  <div class="sp" id="sp" aria-hidden="true"></div>
   <a class="skip" href="#colecao">Ir para a coleção</a>
 
-  <!-- ============ CABEÇALHO ============ -->
   <header class="header" id="topo">
     <div class="wrap header__in">
       <a class="brand" href="#topo" aria-label="HF Joias e Alianças, início">
         <span class="brand__mark">HF</span>
         <span class="brand__txt"><strong>HF Joias</strong><small>& Alianças</small></span>
       </a>
-
       <nav class="nav" id="nav" aria-label="Principal">
         <a href="#colecao">Coleção</a>
+        <a href="#descubra">Descubra</a>
         <a href="#gravacao">Gravação</a>
         <a href="#processo">Como funciona</a>
         <a href="#perguntas">Perguntas</a>
         <a href="#contato">Contato</a>
         <a class="btn btn--dark nav__cta" href="https://wa.me/5598984455448?text=Ol%C3%A1!%20Quero%20encomendar%20alian%C3%A7as." target="_blank" rel="noopener">Encomendar</a>
       </nav>
-
-      <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
-        <span></span><span></span>
-      </button>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span><span></span></button>
     </div>
   </header>
 
   <main>
-    <!-- ============ HERO ============ -->
+    <!-- HERO -->
     <section class="hero">
       <div class="wrap hero__grid">
-
         <div class="hero__copy">
           <p class="kicker">Alianças sob medida desde 2012</p>
           <h1 class="split" data-split>Alianças feitas com precisão e significado.</h1>
@@ -53,8 +50,8 @@
               <span>prata 950</span>
               <span>gravação a laser</span>
               <span>design sob medida</span>
-            </span>,
-            com atendimento individual e prazo combinado.
+            </span>
+            <span class="lead2">com atendimento individual e prazo combinado.</span>
           </p>
           <ul class="ticks">
             <li>Medidas e acabamento conferidos antes da entrega</li>
@@ -66,7 +63,6 @@
           </div>
         </div>
 
-        <!-- Slides dentro do card lateral -->
         <div class="stage" id="stage" aria-roledescription="carrossel" aria-label="Destaques">
           <div class="stage__frame">
             <figure class="slide is-active" style="--pos:50% 45%" data-title="Ouro 18k" data-text="Polimento espelhado e conforto anatômico.">
@@ -86,6 +82,7 @@
               <span data-cap-text>Polimento espelhado e conforto anatômico.</span>
             </div>
           </div>
+          <ul class="lines pitch" id="pitch" aria-live="polite"></ul>
         </div>
 
         <div class="hero__bar">
@@ -104,30 +101,31 @@
       </div>
     </section>
 
-    <!-- ============ FAIXA ============ -->
+    <!-- FAIXA DE FRASES -->
+    <div class="marquee" aria-hidden="true"><div class="marq__in" id="marqIn"></div></div>
+
+    <!-- FATOS -->
     <section class="facts" aria-label="Diferenciais">
       <div class="wrap facts__grid">
-        <p><strong>Desde 2012</strong><span>Especialistas em alianças</span></p>
-        <p><strong>Sob encomenda</strong><span>Feitas para as suas medidas</span></p>
-        <p><strong>Laser</strong><span>Gravação de nomes e datas</span></p>
-        <p><strong>Compramos ouro</strong><span>Joias quebradas, antigas ou usadas</span></p>
+        <p data-reveal><strong>Desde <b data-count="2012">2012</b></strong><span>Especialistas em alianças</span></p>
+        <p data-reveal><strong>Sob encomenda</strong><span>Feitas para as suas medidas</span></p>
+        <p data-reveal><strong>Laser</strong><span>Gravação de nomes e datas</span></p>
+        <p data-reveal><strong>Compramos ouro</strong><span>Joias quebradas, antigas ou usadas</span></p>
       </div>
     </section>
 
-    <!-- ============ COLEÇÃO ============ -->
+    <!-- COLEÇÃO -->
     <section class="section" id="colecao">
       <div class="wrap">
         <div class="head">
           <h2 class="split" data-split>Escolha o par que combina com vocês.</h2>
-          <p>Filtre por material e acabamento. Se estiver indeciso, deixe a gente sugerir.</p>
+          <p data-reveal>Filtre por material e acabamento. Se estiver indeciso, deixe a gente sugerir.</p>
         </div>
-
         <div class="toolbar">
           <div class="chips" id="chips" role="tablist" aria-label="Filtrar por material"></div>
           <button class="btn btn--dark" id="surprise" type="button">Surpreenda-me</button>
         </div>
-        <p class="pick" id="pick" role="status" aria-live="polite"></p>
-
+        <ul class="lines pick" id="pick" role="status" aria-live="polite"></ul>
         <div class="carousel">
           <div class="track" id="track" tabindex="0" aria-label="Alianças"></div>
           <div class="carousel__bar">
@@ -141,84 +139,107 @@
       </div>
     </section>
 
-    <!-- ============ GRAVAÇÃO ============ -->
+    <!-- QUIZ -->
+    <section class="section section--tint" id="descubra">
+      <div class="wrap">
+        <div class="head">
+          <h2 class="split" data-split>Descubra a aliança de vocês.</h2>
+          <p data-reveal>Duas perguntas rápidas e a gente indica o par ideal.</p>
+        </div>
+        <div class="qz" id="qz" data-reveal>
+          <div class="qz__dots" id="qzDots"><i class="is-on"></i><i></i><i></i></div>
+          <p class="qz__q" id="qzQ"></p>
+          <div class="qz__opts" id="qzOpts"></div>
+          <div class="qz__out" id="qzRes" hidden>
+            <ul class="lines" id="qzOut"></ul>
+            <div class="qz__act">
+              <a class="btn btn--dark" id="qzWa" href="#" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+              <button class="btn btn--ghost" id="qzSee" type="button">Ver na coleção</button>
+              <button class="btn btn--ghost" id="qzAgain" type="button">Refazer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRAVAÇÃO -->
     <section class="engrave" id="gravacao">
       <div class="wrap engrave__grid">
         <div class="engrave__copy">
           <h2 class="split" data-split>Veja o seu nome na aliança.</h2>
-          <p>A gravação a laser fica por dentro da aliança, nítida e permanente. Escreva abaixo e veja a prévia.</p>
-          <label class="field">
-            <span>Nomes</span>
-            <input id="inName" type="text" maxlength="22" value="Ana & João" autocomplete="off">
-          </label>
-          <label class="field">
-            <span>Data</span>
-            <input id="inDate" type="text" maxlength="12" value="12.06.2027" autocomplete="off">
-          </label>
+          <p>A gravação a laser fica por dentro da aliança, nítida e permanente. Escreva abaixo, escolha o metal e veja a prévia.</p>
+          <label class="field"><span>Nomes</span><input id="inName" type="text" maxlength="22" value="Ana & João" autocomplete="off"></label>
+          <label class="field"><span>Data</span><input id="inDate" type="text" maxlength="12" value="12.06.2027" autocomplete="off"></label>
+          <div class="swatches" id="swatches">
+            <span>Metal</span>
+            <button class="swatch is-active" type="button" data-metal="ouro" aria-label="Ouro" style="--c:linear-gradient(135deg,#f3e2b8,#8f6a2f)"></button>
+            <button class="swatch" type="button" data-metal="prata" aria-label="Prata" style="--c:linear-gradient(135deg,#f4f6f9,#7d8795)"></button>
+            <button class="swatch" type="button" data-metal="rose" aria-label="Ouro rosé" style="--c:linear-gradient(135deg,#f8dcd0,#a56a58)"></button>
+          </div>
           <a class="btn btn--gold" id="engraveCta" href="#" target="_blank" rel="noopener">Encomendar com esta gravação</a>
         </div>
-
-        <div class="ringbox" aria-hidden="true">
-          <svg viewBox="0 0 300 300" class="ring" role="img">
-            <defs>
-              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#f3e2b8"/><stop offset=".45" stop-color="#c9a15e"/><stop offset="1" stop-color="#8f6a2f"/>
-              </linearGradient>
-              <path id="arc" d="M 62 150 a 88 88 0 1 1 176 0 a 88 88 0 1 1 -176 0"/>
-            </defs>
-            <circle cx="150" cy="150" r="130" fill="url(#g)"/>
-            <circle cx="150" cy="150" r="76" fill="#101a2b"/>
-            <circle cx="150" cy="150" r="76" fill="none" stroke="#f3e2b8" stroke-opacity=".5" stroke-width="1.5"/>
-            <circle cx="150" cy="150" r="129" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>
-            <text font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="21" fill="#4a3513" text-anchor="middle" letter-spacing="1">
-              <textPath href="#arc" startOffset="25%" id="ringText">Ana &amp; João · 12.06.2027</textPath>
-            </text>
-          </svg>
+        <div>
+          <div class="ringbox" id="ringbox" aria-hidden="true">
+            <svg viewBox="0 0 300 300" class="ring" id="ring" role="img">
+              <defs>
+                <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                  <stop id="s1" offset="0" stop-color="#f3e2b8"/><stop id="s2" offset=".45" stop-color="#c9a15e"/><stop id="s3" offset="1" stop-color="#8f6a2f"/>
+                </linearGradient>
+                <path id="arc" d="M 62 150 a 88 88 0 1 1 176 0 a 88 88 0 1 1 -176 0"/>
+              </defs>
+              <circle cx="150" cy="150" r="130" fill="url(#g)"/>
+              <circle cx="150" cy="150" r="76" fill="#101a2b"/>
+              <circle cx="150" cy="150" r="76" fill="none" stroke="#f3e2b8" stroke-opacity=".5" stroke-width="1.5"/>
+              <circle cx="150" cy="150" r="129" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>
+              <text font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="21" fill="#4a3513" text-anchor="middle" letter-spacing="1">
+                <textPath href="#arc" startOffset="25%" id="ringText">Ana &amp; João · 12.06.2027</textPath>
+              </text>
+            </svg>
+          </div>
+          <p class="ringhint">Toque na aliança para girar mais rápido.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ PROCESSO ============ -->
+    <!-- PROCESSO -->
     <section class="section" id="processo">
       <div class="wrap">
         <div class="head">
           <h2 class="split" data-split>Do primeiro contato à entrega.</h2>
-          <p>Um processo simples, com cada etapa combinada por WhatsApp.</p>
+          <p data-reveal>Toque em cada etapa para ver como cuidamos dela.</p>
         </div>
-        <ol class="steps">
-          <li><i>1</i><h3>Escolha</h3><p>Você escolhe o modelo, o material e a largura.</p></li>
-          <li><i>2</i><h3>Medidas</h3><p>Anotamos o tamanho dos dedos e confirmamos o orçamento.</p></li>
-          <li><i>3</i><h3>Fabricação</h3><p>Produzimos o par e fazemos a gravação a laser.</p></li>
-          <li><i>4</i><h3>Entrega</h3><p>Você confere o acabamento e leva as alianças.</p></li>
+        <ol class="steps" id="steps">
+          <li data-reveal><i>1</i><h3>Escolha</h3><p>Você escolhe o modelo, o material e a largura.</p></li>
+          <li data-reveal><i>2</i><h3>Medidas</h3><p>Anotamos o tamanho dos dedos e confirmamos o orçamento.</p></li>
+          <li data-reveal><i>3</i><h3>Fabricação</h3><p>Produzimos o par e fazemos a gravação a laser.</p></li>
+          <li data-reveal><i>4</i><h3>Entrega</h3><p>Você confere o acabamento e leva as alianças.</p></li>
         </ol>
       </div>
     </section>
 
-    <!-- ============ PERGUNTAS ============ -->
+    <!-- PERGUNTAS -->
     <section class="section section--tint" id="perguntas">
       <div class="wrap faq">
-        <div class="head">
-          <h2 class="split" data-split>Perguntas frequentes</h2>
-        </div>
-        <div class="faq__list">
-          <details open><summary>Quanto tempo leva para ficar pronta?</summary><p>O prazo é combinado no orçamento, conforme o modelo e a gravação. Alianças sob medida pedem mais tempo que modelos de pronta entrega.</p></details>
-          <details><summary>Posso gravar nomes e data?</summary><p>Sim. A gravação a laser é feita por dentro da aliança. Você pode ver uma prévia nesta página.</p></details>
-          <details><summary>Vocês aceitam ouro antigo como parte do pagamento?</summary><p>Compramos ouro quebrado, antigo ou usado. Fale conosco para avaliar o seu.</p></details>
-          <details><summary>E se o tamanho não servir?</summary><p>Fazemos ajustes de medida. Peça os detalhes no atendimento.</p></details>
-          <details><summary>Vocês fazem conserto de joias?</summary><p>Sim, fazemos consertos em geral e fabricação de joias por encomenda.</p></details>
+        <div class="head"><h2 class="split" data-split>Perguntas frequentes</h2></div>
+        <div class="faq__list" id="faq">
+          <details open data-reveal><summary>Quanto tempo leva para ficar pronta?</summary><p>O prazo é combinado no orçamento, conforme o modelo e a gravação. Alianças sob medida pedem mais tempo que modelos de pronta entrega.</p></details>
+          <details data-reveal><summary>Posso gravar nomes e data?</summary><p>Sim. A gravação a laser é feita por dentro da aliança. Você pode ver uma prévia nesta página.</p></details>
+          <details data-reveal><summary>Vocês aceitam ouro antigo como parte do pagamento?</summary><p>Compramos ouro quebrado, antigo ou usado. Fale conosco para avaliar o seu.</p></details>
+          <details data-reveal><summary>E se o tamanho não servir?</summary><p>Fazemos ajustes de medida. Peça os detalhes no atendimento.</p></details>
+          <details data-reveal><summary>Vocês fazem conserto de joias?</summary><p>Sim, fazemos consertos em geral e fabricação de joias por encomenda.</p></details>
         </div>
       </div>
     </section>
 
-    <!-- ============ CONTATO ============ -->
+    <!-- CONTATO -->
     <section class="section contact" id="contato">
       <div class="wrap contact__grid">
-        <div>
+        <div data-reveal>
           <h2 class="split" data-split>Vamos desenhar as suas alianças.</h2>
           <p class="contact__lead">Envie uma mensagem com o modelo que gostou e o tamanho aproximado. Respondemos pelo WhatsApp.</p>
           <a class="btn btn--dark" href="https://wa.me/5598984455448?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20falar%20sobre%20alian%C3%A7as." target="_blank" rel="noopener">Falar no WhatsApp</a>
         </div>
-        <address class="contact__card">
+        <address class="contact__card" data-reveal>
           <p><strong>Endereço</strong>Av. Contorno Norte, quadra 21, nº 58, Cohatrac 3, São Luís, MA</p>
           <p><strong>WhatsApp</strong><a href="https://wa.me/5598984455448" target="_blank" rel="noopener">(98) 98445-5448</a></p>
           <p><strong>Instagram</strong><a href="https://www.instagram.com/hfjoiasslz/" target="_blank" rel="noopener">@hfjoiasslz</a></p>
@@ -227,7 +248,6 @@
     </section>
   </main>
 
-  <!-- ============ RODAPÉ ============ -->
   <footer class="footer">
     <div class="wrap footer__grid">
       <div>
@@ -239,6 +259,7 @@
       </div>
       <nav class="footer__nav" aria-label="Rodapé">
         <a href="#colecao">Coleção</a>
+        <a href="#descubra">Descubra</a>
         <a href="#gravacao">Gravação</a>
         <a href="#processo">Como funciona</a>
         <a href="#perguntas">Perguntas</a>
@@ -251,7 +272,6 @@
     </div>
   </footer>
 
-  <!-- WhatsApp flutuante -->
   <a class="wa" href="https://wa.me/5598984455448?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
     <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.800 1.500 5.600 1.500 7 0 12.600-5.600 12.600-12.500S23 3 16 3zm0 22.800c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.300 1.100 1.200-4.200-.3-.4a10.200 10.200 0 0 1-1.600-5.500C5.600 9.800 10.300 5.200 16 5.200s10.400 4.600 10.400 10.300S21.700 25.800 16 25.800zm5.700-7.600c-.3-.2-1.800-.9-2.100-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100c-1.800-.9-3-1.600-4.100-3.600-.3-.5.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400s-1.200 1.200-1.200 2.800 1.200 3.300 1.400 3.500c.2.200 2.400 3.700 5.800 5.100 2.200.9 3 1 4.100.8.700-.1 1.800-.7 2.100-1.500s.3-1.400.2-1.500-.3-.2-.6-.4z"/></svg>
   </a>

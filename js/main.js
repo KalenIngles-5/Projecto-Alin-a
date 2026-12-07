@@ -1,44 +1,81 @@
-/* =========================================================
+ /* =========================================================
    HF Joias & Alianças — main.js
-   Edite aqui: número do WhatsApp e os produtos.
+   Edite aqui: número do WhatsApp, produtos e frases.
    ========================================================= */
 (function () {
   'use strict';
 
   var WHATSAPP = '5598984455448';
-  var LOCALE = 'pt-BR';
-  var AUTOPLAY_MS = 6000;
+  var AUTOPLAY_MS = 6500;
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var wa = function (msg) { return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg); };
 
-  /* ---------- produtos (img/img-card-1..6.webp) ---------- */
+  /* ---------- frases (edite à vontade) ---------- */
+  var SLIDE_PHRASES = [
+    ['O ouro 18k acompanha a promessa de vocês por toda a vida.', 'Feita para a sua medida, não para a medida de todo mundo.', 'Polimento espelhado: brilha no primeiro dia e no décimo ano.'],
+    ['Prata 950: elegância que cabe no orçamento e no dia a dia.', 'Perfeita para começar o namoro ou selar o noivado.', 'Brilho intenso, sem abrir mão da qualidade.'],
+    ['Cada pedra é escolhida e fixada à mão, uma por uma.', 'O brilho que ela vai mostrar para todo mundo.', 'Você escolhe a pedra, a largura e o acabamento.'],
+    ['Seu nome e a data, para sempre por dentro da aliança.', 'Cada letra nítida, no lugar certo, sem erro.', 'Veja a prévia agora e peça pelo WhatsApp.']
+  ];
+  var CAT_PHRASES = {
+    'Todas': ['Seis modelos, uma escolha para a vida toda.', 'Toque em Surpreenda-me e deixe a sorte sugerir.'],
+    'Ouro': ['Ouro 18k mantém o valor e o brilho com os anos.', 'A aliança que passa de geração em geração.'],
+    'Prata': ['Prata 950 com brilho intenso e preço leve.', 'Ótima para quem está começando a história.'],
+    'Cravejadas': ['Pedras fixadas à mão, brilho em todos os ângulos.', 'Para quem quer ser notada de longe.'],
+    'Bicolor': ['Duas cores em um só par: a cara do casal.', 'Diferente, marcante e feito sob medida.']
+  };
+  var STEP_MORE = [
+    'Mostre uma foto ou escolha da coleção: indicamos o que combina com vocês.',
+    'Medida errada é a maior dor de cabeça. Aqui ela é conferida duas vezes.',
+    'Cada par é fabricado e gravado com atenção, sem produção em massa.',
+    'Você só leva quando estiver 100% satisfeito com o acabamento.'
+  ];
+
+  /* ---------- produtos ---------- */
   var PRODUCTS = [
-    { id: 1, cat: 'Ouro', name: 'Aliança Clássica Anatômica', tint: '#efe3d6', pos: '50% 50%',
-      desc: 'Interior abaulado para conforto no uso diário. Polimento espelhado.',
-      tags: ['Ouro 18k', 'Anatômica', 'Gravação inclusa'] },
-    { id: 2, cat: 'Ouro', name: 'Aliança Reta Fosca', tint: '#e8e2da', pos: '50% 50%',
-      desc: 'Linhas retas e acabamento fosco. Minimalismo para quem prefere discrição.',
-      tags: ['Ouro 18k', 'Fosca', 'Gravação inclusa'] },
-    { id: 3, cat: 'Cravejadas', name: 'Aliança Solitário Delicada', tint: '#f1e1e4', pos: '50% 50%',
-      desc: 'Pedra central com fixação à mão. Fina e elegante para o dia a dia.',
-      tags: ['Ouro 18k', 'Zircônia', 'Feminina'] },
-    { id: 4, cat: 'Prata', name: 'Aliança Prata 950 Abaulada', tint: '#dfe6ee', pos: '50% 50%',
-      desc: 'Prata 950 com brilho intenso. Ótima opção para namoro e noivado.',
-      tags: ['Prata 950', 'Abaulada', 'Gravação inclusa'] },
-    { id: 5, cat: 'Bicolor', name: 'Aliança Bicolor Dupla', tint: '#e6e3ea', pos: '50% 50%',
-      desc: 'Duas cores em um só par: ouro amarelo com friso em ouro branco.',
-      tags: ['Ouro 18k', 'Bicolor', 'Sob medida'] },
-    { id: 6, cat: 'Cravejadas', name: 'Aliança Cravejada Fileira', tint: '#e3eaf0', pos: '50% 50%',
-      desc: 'Fileira de pedras ao longo da peça, com brilho em todos os ângulos.',
-      tags: ['Ouro 18k', 'Cravejada', 'Sob medida'] }
+    { id: 1, cat: 'Ouro', name: 'Aliança Clássica Anatômica', tint: '#efe3d6', pos: '50% 50%', desc: 'Interior abaulado para conforto no uso diário. Polimento espelhado.', tags: ['Ouro 18k', 'Anatômica', 'Gravação inclusa'] },
+    { id: 2, cat: 'Ouro', name: 'Aliança Reta Fosca', tint: '#e8e2da', pos: '50% 50%', desc: 'Linhas retas e acabamento fosco. Minimalismo para quem prefere discrição.', tags: ['Ouro 18k', 'Fosca', 'Gravação inclusa'] },
+    { id: 3, cat: 'Cravejadas', name: 'Aliança Solitário Delicada', tint: '#f1e1e4', pos: '50% 50%', desc: 'Pedra central com fixação à mão. Fina e elegante para o dia a dia.', tags: ['Ouro 18k', 'Zircônia', 'Feminina'] },
+    { id: 4, cat: 'Prata', name: 'Aliança Prata 950 Abaulada', tint: '#dfe6ee', pos: '50% 50%', desc: 'Prata 950 com brilho intenso. Ótima opção para namoro e noivado.', tags: ['Prata 950', 'Abaulada', 'Gravação inclusa'] },
+    { id: 5, cat: 'Bicolor', name: 'Aliança Bicolor Dupla', tint: '#e6e3ea', pos: '50% 50%', desc: 'Duas cores em um só par: ouro amarelo com friso em ouro branco.', tags: ['Ouro 18k', 'Bicolor', 'Sob medida'] },
+    { id: 6, cat: 'Cravejadas', name: 'Aliança Cravejada Fileira', tint: '#e3eaf0', pos: '50% 50%', desc: 'Fileira de pedras ao longo da peça, com brilho em todos os ângulos.', tags: ['Ouro 18k', 'Cravejada', 'Sob medida'] }
   ];
   var CATS = ['Todas', 'Ouro', 'Prata', 'Cravejadas', 'Bicolor'];
 
+  /* ---------- utilitários: frases uma por uma ---------- */
+  // cada palavra é um bloco inline-block: a linha só quebra ENTRE palavras
+  function words(t) {
+    return t.split(' ').map(function (w, i) { return '<span class="wd" style="--i:' + i + '">' + w + '</span>'; }).join(' ');
+  }
+  function lines(box, arr, gap) {
+    (box._t || []).forEach(clearTimeout); box._t = []; box.innerHTML = '';
+    arr.forEach(function (t, k) {
+      var li = document.createElement('li');
+      li.innerHTML = words(t);
+      box.appendChild(li);
+      if (reduce) { li.classList.add('is-in'); return; }
+      box._t.push(setTimeout(function () { li.classList.add('is-in'); }, k * gap + 80));
+    });
+  }
+  function burst(x, y) {
+    if (reduce) return;
+    for (var k = 0; k < 9; k++) {
+      var s = document.createElement('i'), a = Math.PI * 2 * k / 9, d = 28 + Math.random() * 26;
+      s.className = 'spark'; s.style.left = x + 'px'; s.style.top = y + 'px';
+      s.style.setProperty('--dx', Math.cos(a) * d + 'px'); s.style.setProperty('--dy', Math.sin(a) * d + 'px');
+      document.body.appendChild(s);
+      setTimeout(function (n) { n.remove(); }, 750, s);
+    }
+  }
+  document.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('.btn,.chip,.round,.tab,.swatch,.qz__opt')) burst(e.clientX, e.clientY);
+  });
+
   /* ---------- cabeçalho / menu ---------- */
-  var header = $('.header'), burger = $('#burger'), nav = $('#nav');
+  var header = $('.header'), burger = $('#burger'), nav = $('#nav'), sp = $('#sp');
   function setMenu(open) {
     nav.classList.toggle('is-open', open);
     burger.setAttribute('aria-expanded', String(open));
@@ -48,24 +85,58 @@
   $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   window.addEventListener('resize', function () { if (window.innerWidth >= 960) setMenu(false); });
-  window.addEventListener('scroll', function () { header.classList.toggle('is-stuck', window.scrollY > 8); }, { passive: true });
+  window.addEventListener('scroll', function () {
+    header.classList.toggle('is-stuck', window.scrollY > 8);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    sp.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
+  }, { passive: true });
 
-  /* ---------- texto palavra por palavra ---------- */
+  // secção atual no menu
+  if ('IntersectionObserver' in window) {
+    var navIo = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        $$('a', nav).forEach(function (a) { a.classList.toggle('is-current', a.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    $$('main section[id]').forEach(function (s) { navIo.observe(s); });
+  }
+
+  /* ---------- revelar ao rolar ---------- */
   var splits = $$('[data-split]');
   splits.forEach(function (el) {
-    var words = el.textContent.trim().split(/\s+/);
+    var ws = el.textContent.trim().split(/\s+/);
     el.setAttribute('aria-label', el.textContent.trim());
-    el.innerHTML = words.map(function (w, i) {
-      return '<span class="w" aria-hidden="true"><span style="--i:' + i + '">' + w + '</span></span>';
-    }).join(' ');
+    el.innerHTML = ws.map(function (w, i) { return '<span class="w" aria-hidden="true"><span style="--i:' + i + '">' + w + '</span></span>'; }).join(' ');
   });
+  var reveals = $$('[data-reveal]');
+  reveals.forEach(function (el, n) {
+    var sib = $$('[data-reveal]', el.parentNode).indexOf(el);
+    el.style.setProperty('--d', (Math.max(sib, 0) % 6) * 90 + 'ms');
+  });
+  var counted = false;
+  function countUp(el) {
+    var end = +el.dataset.count, start = end - 60, t0 = null;
+    if (reduce) { el.textContent = end; return; }
+    (function f(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / 1400);
+      el.textContent = Math.round(start + (end - start) * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(f);
+    })(performance.now());
+  }
   if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-    }, { threshold: .3 });
-    splits.forEach(function (el) { io.observe(el); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-in'); io.unobserve(en.target);
+        var c = $('[data-count]', en.target);
+        if (c && !counted) { counted = true; countUp(c); }
+      });
+    }, { threshold: .25 });
+    splits.concat(reveals).forEach(function (el) { io.observe(el); });
   } else {
-    splits.forEach(function (el) { el.classList.add('is-in'); });
+    splits.concat(reveals).forEach(function (el) { el.classList.add('is-in'); });
   }
 
   /* ---------- palavra que gira ---------- */
@@ -80,15 +151,23 @@
     }, 2400);
   }
 
-  /* ---------- slides do hero ---------- */
+  /* ---------- hero: slides + frases uma por uma + faixa ---------- */
   (function () {
     var slides = $$('.slide'), tabs = $$('.tab'), frame = $('.stage__frame');
     var capT = $('[data-cap-title]'), capX = $('[data-cap-text]'), cur = $('#cur');
+    var pitch = $('#pitch'), marq = $('#marqIn');
     var i = 0, timer = null, paused = false;
     if (!slides.length) return;
-    $('#tabs').style.setProperty('--dur', AUTOPLAY_MS + 'ms');
     tabs.forEach(function (t) { t.style.setProperty('--dur', AUTOPLAY_MS + 'ms'); if (reduce) t.classList.add('is-static'); });
 
+    function buildMarquee(k) {
+      var half = SLIDE_PHRASES[k].concat(SLIDE_PHRASES[k]).concat(SLIDE_PHRASES[k]);
+      var one = half.map(function (t) { return '<span class="marq__i">' + t + '</span>'; }).join('');
+      marq.classList.remove('is-in');
+      marq.innerHTML = one + one;
+      void marq.offsetWidth;
+      marq.classList.add('is-in');
+    }
     function go(n) {
       i = (n + slides.length) % slides.length;
       slides.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
@@ -100,6 +179,8 @@
       capT.textContent = slides[i].dataset.title;
       capX.textContent = slides[i].dataset.text;
       cur.textContent = String(i + 1).padStart(2, '0');
+      lines(pitch, SLIDE_PHRASES[i], 1000);
+      buildMarquee(i);
       restart();
     }
     function restart() {
@@ -112,10 +193,15 @@
     tabs.forEach(function (t, k) { t.addEventListener('click', function () { go(k); }); });
 
     frame.addEventListener('mouseenter', function () { paused = true; clearTimeout(timer); });
-    frame.addEventListener('mouseleave', function () { paused = false; restart(); });
+    frame.addEventListener('mouseleave', function () { paused = false; frame.style.setProperty('--rx', '0deg'); frame.style.setProperty('--ry', '0deg'); restart(); });
+    frame.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse' || reduce) return;
+      var r = frame.getBoundingClientRect();
+      frame.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 7 + 'deg');
+      frame.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 7 + 'deg');
+    });
     document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else restart(); });
 
-    // arrastar / deslizar
     var x0 = null;
     frame.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
     frame.addEventListener('pointerup', function (e) {
@@ -124,13 +210,10 @@
       if (Math.abs(dx) > 40) go(dx < 0 ? i + 1 : i - 1);
     });
     frame.addEventListener('pointercancel', function () { x0 = null; });
-
-    // marca já o tab 1 e inicia
-    tabs[0].classList.remove('is-active'); void tabs[0].offsetWidth; tabs[0].classList.add('is-active');
-    restart();
+    go(0);
   })();
 
-  /* ---------- cards + filtros ---------- */
+  /* ---------- coleção: cards + filtros ---------- */
   var track = $('#track'), chips = $('#chips'), bar = $('#bar'), pick = $('#pick');
   var cPrev = $('#cPrev'), cNext = $('#cNext');
   var filter = 'Todas', lastPick = -1;
@@ -161,7 +244,18 @@
   function cards() { return $$('.card', track); }
   function visible() { return cards().filter(function (c) { return !c.hidden; }); }
 
-  function applyFilter(cat) {
+  // inclinação 3D dos cards (só com rato)
+  cards().forEach(function (c) {
+    c.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse' || reduce) return;
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 8 + 'deg');
+      c.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 8 + 'deg');
+    });
+    c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+  });
+
+  function applyFilter(cat, silent) {
     filter = cat;
     $$('.chip', chips).forEach(function (b) {
       var on = b.dataset.cat === cat;
@@ -170,7 +264,7 @@
     });
     cards().forEach(function (c) { c.hidden = !(cat === 'Todas' || c.dataset.cat === cat); c.classList.remove('is-picked'); });
     track.scrollTo({ left: 0, behavior: 'auto' });
-    pick.textContent = '';
+    if (!silent) lines(pick, CAT_PHRASES[cat], 900); else pick.innerHTML = '';
     updateBar();
   }
   chips.addEventListener('click', function (e) {
@@ -204,31 +298,68 @@
   window.addEventListener('resize', updateBar);
   window.addEventListener('load', updateBar);
 
-  /* ---------- Surpreenda-me ---------- */
-  $('#surprise').addEventListener('click', function () {
-    if (filter !== 'Todas') applyFilter('Todas');
-    var list = cards(), idx;
-    do { idx = Math.floor(Math.random() * list.length); } while (idx === lastPick && list.length > 1);
-    lastPick = idx;
+  // destaca um card e leva a pessoa até ele
+  function focusCard(idx, message) {
+    if (filter !== 'Todas') applyFilter('Todas', true);
+    var list = cards();
     list.forEach(function (c) { c.classList.remove('is-picked'); });
     var c = list[idx];
     c.classList.add('is-picked');
     var left = c.offsetLeft - track.offsetLeft - (track.clientWidth - c.offsetWidth) / 2;
     track.scrollTo({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' });
-    var p = PRODUCTS[idx];
-    pick.textContent = 'Sugestão para vocês: ' + p.name + '.';
-    var sec = $('#colecao');
-    var top = sec.getBoundingClientRect().top;
+    if (message) lines(pick, message, 900);
+    var sec = $('#colecao'), top = sec.getBoundingClientRect().top;
     if (top < 0 || top > window.innerHeight * .5) sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  $('#surprise').addEventListener('click', function () {
+    var idx;
+    do { idx = Math.floor(Math.random() * PRODUCTS.length); } while (idx === lastPick && PRODUCTS.length > 1);
+    lastPick = idx;
+    focusCard(idx, ['Sugestão para vocês: ' + PRODUCTS[idx].name + '.', 'Gostou? Toque em Pedir no WhatsApp.']);
   });
 
-  /* ---------- gravação (prévia no anel) ---------- */
+  /* ---------- quiz: descubra a aliança ---------- */
+  (function () {
+    var q = $('#qzQ'), opts = $('#qzOpts'), res = $('#qzRes'), out = $('#qzOut'), dots = $$('#qzDots i'), box = $('#qz');
+    var MAP = {
+      'Clássico': { ouro: 1, prata: 4 }, 'Minimalista': { ouro: 2, prata: 4 },
+      'Brilhante': { ouro: 6, prata: 4 }, 'Diferente': { ouro: 5, prata: 5 }
+    };
+    var style = '', found = 0;
+    function dot(n) { dots.forEach(function (d, k) { d.classList.toggle('is-on', k <= n); }); }
+    function render(list, cb) {
+      opts.innerHTML = list.map(function (t) { return '<button class="qz__opt" type="button">' + t + '</button>'; }).join('');
+      $$('.qz__opt', opts).forEach(function (b) { b.addEventListener('click', function () { cb(b.textContent); }); });
+    }
+    function start() {
+      res.hidden = true; opts.hidden = false; q.hidden = false; box.classList.remove('qz--2'); dot(0);
+      q.textContent = 'Como é o estilo de vocês?';
+      render(['Clássico', 'Minimalista', 'Brilhante', 'Diferente'], function (s) { style = s; step2(); });
+    }
+    function step2() {
+      dot(1); box.classList.add('qz--2');
+      q.textContent = 'E qual metal combina mais?';
+      render(['Ouro 18k', 'Prata 950'], function (m) { finish(m.indexOf('Ouro') === 0 ? 'ouro' : 'prata'); });
+    }
+    function finish(metal) {
+      dot(2); found = MAP[style][metal] - 1;
+      var p = PRODUCTS[found];
+      q.hidden = true; opts.hidden = true; res.hidden = false;
+      lines(out, ['Para vocês: ' + p.name + '.', p.desc, 'Fabricada sob medida e com atendimento individual.'], 1000);
+      $('#qzWa').href = wa('Olá! Fiz o teste no site e gostei da ' + p.name + '. Pode me passar mais detalhes?');
+    }
+    $('#qzSee').addEventListener('click', function () { focusCard(found, ['Esta é a sua indicação: ' + PRODUCTS[found].name + '.']); });
+    $('#qzAgain').addEventListener('click', start);
+    start();
+  })();
+
+  /* ---------- gravação ---------- */
   var inName = $('#inName'), inDate = $('#inDate'), ringText = $('#ringText'), cta = $('#engraveCta');
   function engrave() {
     var n = inName.value.trim(), d = inDate.value.trim();
     var txt = [n, d].filter(Boolean).join(' · ') || 'Seu nome aqui';
     ringText.textContent = txt;
-    // ajusta o tamanho para o texto caber no arco
     var len = txt.length;
     ringText.parentNode.setAttribute('font-size', len > 26 ? 15 : len > 20 ? 18 : 21);
     cta.href = wa('Olá! Quero um par de alianças com a gravação: "' + txt + '".');
@@ -237,8 +368,41 @@
   inDate.addEventListener('input', engrave);
   engrave();
 
+  var METALS = { ouro: ['#f3e2b8', '#c9a15e', '#8f6a2f'], prata: ['#f4f6f9', '#b9c2cf', '#7d8795'], rose: ['#f8dcd0', '#d9a08c', '#a56a58'] };
+  $('#swatches').addEventListener('click', function (e) {
+    var b = e.target.closest('.swatch');
+    if (!b) return;
+    var m = METALS[b.dataset.metal];
+    ['s1', 's2', 's3'].forEach(function (id, k) { $('#' + id).setAttribute('stop-color', m[k]); });
+    $$('.swatch').forEach(function (s) { s.classList.toggle('is-active', s === b); });
+  });
+  $('#ringbox').addEventListener('click', function () { $('#ring').classList.toggle('is-fast'); });
+
+  /* ---------- processo: passos clicáveis ---------- */
+  $$('#steps li').forEach(function (li, k) {
+    var p = document.createElement('p');
+    p.className = 'more'; p.textContent = STEP_MORE[k];
+    li.appendChild(p);
+    li.tabIndex = 0; li.setAttribute('role', 'button'); li.setAttribute('aria-expanded', 'false');
+    function toggle() {
+      var on = !li.classList.contains('is-open');
+      li.classList.toggle('is-open', on);
+      li.setAttribute('aria-expanded', String(on));
+    }
+    li.addEventListener('click', toggle);
+    li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+
+  /* ---------- FAQ: uma aberta de cada vez ---------- */
+  var dets = $$('#faq details');
+  dets.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) dets.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+
   /* ---------- rodapé ---------- */
   var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
 
-  applyFilter('Todas');
+  applyFilter('Todas', true);
 })();
