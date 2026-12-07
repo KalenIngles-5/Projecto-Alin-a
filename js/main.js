@@ -1,6 +1,12 @@
- /* =========================================================
+  /* =========================================================
    HF Joias & Alianças — main.js
    Edite aqui: número do WhatsApp, produtos e frases.
+
+   MAPA DAS IMAGENS (conferido):
+   img-card-1, 2, 3  -> PRATA
+   img-card-4, 5, 6  -> OURO
+   slider-1, 2       -> OURO
+   slider-3, 4       -> PRATA
    ========================================================= */
 (function () {
   'use strict';
@@ -14,18 +20,17 @@
   var wa = function (msg) { return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg); };
 
   /* ---------- frases (edite à vontade) ---------- */
+  // índice = número do slide (0 e 1 = ouro, 2 e 3 = prata)
   var SLIDE_PHRASES = [
-    ['O ouro 18k acompanha a promessa de vocês por toda a vida.', 'Feita para a sua medida, não para a medida de todo mundo.', 'Polimento espelhado: brilha no primeiro dia e no décimo ano.'],
+    ['O ouro 18k acompanha a promessa de vocês por toda a vida.', 'Polimento espelhado: brilha no primeiro dia e no décimo ano.', 'Conforto anatômico para usar todos os dias.'],
+    ['Ouro 18k feito para a sua medida, não para a medida de todo mundo.', 'Você escolhe a largura e o acabamento.', 'Um par único, fabricado com atenção a cada detalhe.'],
     ['Prata 950: elegância que cabe no orçamento e no dia a dia.', 'Perfeita para começar o namoro ou selar o noivado.', 'Brilho intenso, sem abrir mão da qualidade.'],
-    ['Cada pedra é escolhida e fixada à mão, uma por uma.', 'O brilho que ela vai mostrar para todo mundo.', 'Você escolhe a pedra, a largura e o acabamento.'],
     ['Seu nome e a data, para sempre por dentro da aliança.', 'Cada letra nítida, no lugar certo, sem erro.', 'Veja a prévia agora e peça pelo WhatsApp.']
   ];
   var CAT_PHRASES = {
     'Todas': ['Seis modelos, uma escolha para a vida toda.', 'Toque em Surpreenda-me e deixe a sorte sugerir.'],
     'Ouro': ['Ouro 18k mantém o valor e o brilho com os anos.', 'A aliança que passa de geração em geração.'],
-    'Prata': ['Prata 950 com brilho intenso e preço leve.', 'Ótima para quem está começando a história.'],
-    'Cravejadas': ['Pedras fixadas à mão, brilho em todos os ângulos.', 'Para quem quer ser notada de longe.'],
-    'Bicolor': ['Duas cores em um só par: a cara do casal.', 'Diferente, marcante e feito sob medida.']
+    'Prata': ['Prata 950 com brilho intenso e preço leve.', 'Ótima para quem está começando a história.']
   };
   var STEP_MORE = [
     'Mostre uma foto ou escolha da coleção: indicamos o que combina com vocês.',
@@ -34,16 +39,18 @@
     'Você só leva quando estiver 100% satisfeito com o acabamento.'
   ];
 
-  /* ---------- produtos ---------- */
+  /* ---------- produtos ----------
+     O número do arquivo da imagem é o "id": img-card-<id>.webp
+     ids 1, 2, 3 = prata | ids 4, 5, 6 = ouro                    */
   var PRODUCTS = [
-    { id: 1, cat: 'Ouro', name: 'Aliança Clássica Anatômica', tint: '#efe3d6', pos: '50% 50%', desc: 'Interior abaulado para conforto no uso diário. Polimento espelhado.', tags: ['Ouro 18k', 'Anatômica', 'Gravação inclusa'] },
-    { id: 2, cat: 'Ouro', name: 'Aliança Reta Fosca', tint: '#e8e2da', pos: '50% 50%', desc: 'Linhas retas e acabamento fosco. Minimalismo para quem prefere discrição.', tags: ['Ouro 18k', 'Fosca', 'Gravação inclusa'] },
-    { id: 3, cat: 'Cravejadas', name: 'Aliança Solitário Delicada', tint: '#f1e1e4', pos: '50% 50%', desc: 'Pedra central com fixação à mão. Fina e elegante para o dia a dia.', tags: ['Ouro 18k', 'Zircônia', 'Feminina'] },
-    { id: 4, cat: 'Prata', name: 'Aliança Prata 950 Abaulada', tint: '#dfe6ee', pos: '50% 50%', desc: 'Prata 950 com brilho intenso. Ótima opção para namoro e noivado.', tags: ['Prata 950', 'Abaulada', 'Gravação inclusa'] },
-    { id: 5, cat: 'Bicolor', name: 'Aliança Bicolor Dupla', tint: '#e6e3ea', pos: '50% 50%', desc: 'Duas cores em um só par: ouro amarelo com friso em ouro branco.', tags: ['Ouro 18k', 'Bicolor', 'Sob medida'] },
-    { id: 6, cat: 'Cravejadas', name: 'Aliança Cravejada Fileira', tint: '#e3eaf0', pos: '50% 50%', desc: 'Fileira de pedras ao longo da peça, com brilho em todos os ângulos.', tags: ['Ouro 18k', 'Cravejada', 'Sob medida'] }
+    { id: 1, cat: 'Prata', name: 'Aliança Prata 950 Abaulada', tint: '#dfe6ee', pos: '50% 50%', desc: 'Prata 950 com brilho intenso. Ótima opção para namoro e noivado.', tags: ['Prata 950', 'Abaulada', 'Gravação inclusa'] },
+    { id: 2, cat: 'Prata', name: 'Aliança Prata Reta Fosca', tint: '#e3e8ee', pos: '50% 50%', desc: 'Linhas retas e acabamento fosco. Minimalismo para quem prefere discrição.', tags: ['Prata 950', 'Fosca', 'Gravação inclusa'] },
+    { id: 3, cat: 'Prata', name: 'Aliança Prata Clássica Anatômica', tint: '#e6e9f0', pos: '50% 50%', desc: 'Interior abaulado para conforto no uso diário. Polimento espelhado.', tags: ['Prata 950', 'Anatômica', 'Gravação inclusa'] },
+    { id: 4, cat: 'Ouro', name: 'Aliança Ouro Clássica Anatômica', tint: '#efe3d6', pos: '50% 50%', desc: 'Interior abaulado para conforto no uso diário. Polimento espelhado.', tags: ['Ouro 18k', 'Anatômica', 'Gravação inclusa'] },
+    { id: 5, cat: 'Ouro', name: 'Aliança Ouro Reta Fosca', tint: '#e8e2da', pos: '50% 50%', desc: 'Linhas retas e acabamento fosco. Minimalismo para quem prefere discrição.', tags: ['Ouro 18k', 'Fosca', 'Sob medida'] },
+    { id: 6, cat: 'Ouro', name: 'Aliança Ouro Abaulada', tint: '#f1e6d3', pos: '50% 50%', desc: 'Ouro 18k com brilho intenso e acabamento feito sob medida para vocês.', tags: ['Ouro 18k', 'Abaulada', 'Sob medida'] }
   ];
-  var CATS = ['Todas', 'Ouro', 'Prata', 'Cravejadas', 'Bicolor'];
+  var CATS = ['Todas', 'Ouro', 'Prata'];
 
   /* ---------- utilitários: frases uma por uma ---------- */
   // cada palavra é um bloco inline-block: a linha só quebra ENTRE palavras
@@ -322,9 +329,12 @@
   /* ---------- quiz: descubra a aliança ---------- */
   (function () {
     var q = $('#qzQ'), opts = $('#qzOpts'), res = $('#qzRes'), out = $('#qzOut'), dots = $$('#qzDots i'), box = $('#qz');
+    // números = id do produto (1-3 prata, 4-6 ouro)
     var MAP = {
-      'Clássico': { ouro: 1, prata: 4 }, 'Minimalista': { ouro: 2, prata: 4 },
-      'Brilhante': { ouro: 6, prata: 4 }, 'Diferente': { ouro: 5, prata: 5 }
+      'Clássico':    { ouro: 4, prata: 3 },
+      'Minimalista': { ouro: 5, prata: 2 },
+      'Brilhante':   { ouro: 4, prata: 1 },
+      'Diferente':   { ouro: 6, prata: 3 }
     };
     var style = '', found = 0;
     function dot(n) { dots.forEach(function (d, k) { d.classList.toggle('is-on', k <= n); }); }
